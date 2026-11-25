@@ -12,16 +12,22 @@ class DemoAgencySeeder extends Seeder
 {
     private const PHOTO = 'https://images.unsplash.com/photo-%s?auto=format&fit=crop&w=1600&q=80';
 
+    /**
+     * Production content seeding (realty:seed-demo-content) turns this off, so no
+     * account with a known password is ever created there.
+     */
+    public static bool $withDemoLogin = true;
+
     public function run(): void
     {
-        $owner = User::firstOrCreate(
+        $owner = self::$withDemoLogin ? User::firstOrCreate(
             ['email' => 'owner@ftsrealty.test'],
             [
                 'name' => 'Owner',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
-        );
+        ) : null;
 
         $agency = Agency::updateOrCreate(
             ['slug' => 'fts-realty'],
@@ -58,9 +64,11 @@ class DemoAgencySeeder extends Seeder
             ]
         );
 
-        $agency->users()->syncWithoutDetaching([
-            $owner->id => ['role' => 'owner', 'status' => 'active'],
-        ]);
+        if ($owner !== null) {
+            $agency->users()->syncWithoutDetaching([
+                $owner->id => ['role' => 'owner', 'status' => 'active'],
+            ]);
+        }
 
         foreach ($this->properties() as $sort => $definition) {
             $images = $definition['images'];
@@ -81,7 +89,9 @@ class DemoAgencySeeder extends Seeder
 
         $this->seedKnowledgeBase($agency);
 
-        $this->command?->info('Demo login: owner@ftsrealty.test — password: password');
+        if ($owner !== null) {
+            $this->command?->info('Demo login: owner@ftsrealty.test — password: password');
+        }
     }
 
     /**
