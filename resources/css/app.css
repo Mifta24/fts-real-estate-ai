@@ -70,7 +70,7 @@
     .header-tools { margin-left: auto; }
     .mobile-nav { position: sticky; top: var(--header); z-index: 39; display: flex; gap: 6px; overflow-x: auto; padding: 8px var(--gutter); border-bottom: 1px solid var(--color-line); background: #f6f4eff2; backdrop-filter: blur(14px); scrollbar-width: none; }
     .mobile-nav::-webkit-scrollbar { display: none; }
-    .mobile-nav a { flex-shrink: 0; padding: 7px 14px; border: 1px solid var(--color-line); border-radius: 999px; background: white; font-size: 13px; font-weight: 500; }
+    .mobile-nav a { flex-shrink: 0; padding: 7px 14px; border: 1px solid var(--color-line); border-radius: 999px; background: white; color: var(--color-navy); font-size: 13px; font-weight: 500; }
     .mobile-nav a[aria-current] { border-color: var(--color-navy); background: var(--color-navy); color: white; }
 }
 
