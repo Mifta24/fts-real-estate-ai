@@ -522,7 +522,7 @@ body.stage-site { height: 100dvh; overflow: hidden; background: #0f2133; }
 .mini-card-type { display: block; overflow: hidden; font-size: 11px; color: #ffffffb3; text-overflow: ellipsis; white-space: nowrap; }
 .mini-card-name { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; line-height: 1.3; }
 .mini-card-price { display: block; margin-top: 2px; font-size: 14px; color: #ff9c78; font-weight: 700; }
-.mini-more { color: white; }
+.mini-more { min-height: 24px; color: white; }
 .mini-more:hover { color: #ff9c78; }
 
 /* Portal opening: one screen as well */
