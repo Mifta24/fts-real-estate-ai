@@ -346,6 +346,15 @@ return [
             'viewing' => 'I would like to book a site visit.',
             'agent' => 'I would like to speak with a property agent.',
         ],
+        'mic' => 'Speak to the advisor',
+        'mic_listening' => 'Listening… tap to stop',
+        'mic_denied' => 'Microphone access is blocked. Please allow it in your browser settings.',
+        'mic_nospeech' => 'I didn\'t catch that. Please try again.',
+        'voice' => 'Read the advisor\'s replies aloud',
+        'voice_on' => 'Voice replies on — tap to turn off',
+        'call' => 'Talk to the advisor (voice call)',
+        'call_on' => 'In a call — tap to hang up',
+        'call_ended' => 'Call ended.',
     ],
 
     'narration' => [
@@ -376,5 +385,10 @@ return [
             'agents' => 'Connecting you with an agent…',
             'viewing' => 'Preparing the viewing schedule…',
         ],
+        'nav_mic' => 'Voice navigation: say a menu, e.g. "Listings"',
+        'nav_mic_on' => 'Listening — tap to stop',
+        'nav_opening' => 'Opening',
+        'nav_here' => 'You are already here.',
+        'nav_hint' => 'Say a menu: Home, Listings, Neighbourhood, Guide, Agents, Book a viewing.',
     ],
 ];

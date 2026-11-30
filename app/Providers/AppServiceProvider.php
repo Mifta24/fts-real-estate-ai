@@ -42,6 +42,11 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(40)->by('ip:'.$request->ip()),
         ]);
 
+        RateLimiter::for('advisor-speech', fn (Request $request) => [
+            Limit::perMinute(10)->by('speech-conversation:'.($request->input('visitor_token') ?: $request->ip())),
+            Limit::perMinute(30)->by('speech-ip:'.$request->ip()),
+        ]);
+
         RateLimiter::for('advisor-history', fn (Request $request) => Limit::perMinute(60)->by('history:'.$request->ip()));
     }
 }

@@ -527,3 +527,21 @@ body.stage-site { height: 100dvh; overflow: hidden; background: #0f2133; }
 
 /* Portal opening: one screen as well */
 @media (min-width: 1024px) { body.site:has(.opening) { height: 100dvh; overflow: hidden; } .opening { height: 100dvh; } .opening-copy { overflow-y: auto; } }
+
+/* Voice: header mic (navigation), chat mic / read-aloud / call buttons, spoken-feedback toast. */
+.nav-mic { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff1f; color: white; backdrop-filter: blur(10px); cursor: pointer; transition: background .2s; }
+.nav-mic[hidden] { display: none; }
+.nav-mic:hover { background: #ffffff40; }
+.nav-mic.is-listening { border-color: #c4574f; background: #c4574f; color: white; animation: mic-pulse 1.4s ease-out infinite; }
+.voicenav-toast { position: absolute; z-index: 60; top: 24px; left: 50%; transform: translate(-50%, -8px); max-width: min(90vw, 460px); margin: 0; padding: 9px 18px; border-radius: 999px; background: #0f2133e6; backdrop-filter: blur(8px); color: #fff; font-size: 13px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.voicenav-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@keyframes mic-pulse { 0% { box-shadow: 0 0 0 0 #c4574f66; } 70% { box-shadow: 0 0 0 10px #c4574f00; } 100% { box-shadow: 0 0 0 0 #c4574f00; } }
+.advisor-composer .advisor-mic, .advisor-composer .advisor-call, .advisor-composer .advisor-voice { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; min-height: 40px; align-self: center; padding: 0; border: 1px solid var(--color-line); border-radius: 999px; background: white; color: var(--color-navy); cursor: pointer; }
+.advisor-composer .advisor-mic[hidden], .advisor-composer .advisor-call[hidden], .advisor-composer .advisor-voice[hidden] { display: none; }
+.advisor-composer .advisor-mic:hover:not(:disabled):not(.is-listening), .advisor-composer .advisor-call:hover:not(:disabled):not(.is-calling), .advisor-composer .advisor-voice:hover:not(:disabled):not(.is-on) { background: var(--color-paper); }
+.advisor-composer .advisor-mic:disabled, .advisor-composer .advisor-call:disabled, .advisor-composer .advisor-voice:disabled { opacity: .45; cursor: not-allowed; }
+.advisor-composer .advisor-mic.is-listening { border-color: #c4574f; background: #c4574f; color: white; animation: mic-pulse 1.4s ease-out infinite; }
+.advisor-composer .advisor-call.is-calling { border-color: #3f9b6a; background: #3f9b6a; color: white; animation: mic-pulse 1.4s ease-out infinite; }
+.advisor-composer .advisor-voice.is-on { border-color: var(--color-navy); background: var(--color-navy); color: white; }
+.advisor-composer .advisor-voice.is-speaking { animation: mic-pulse 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nav-mic.is-listening, .advisor-composer .advisor-mic.is-listening, .advisor-composer .advisor-call.is-calling, .advisor-composer .advisor-voice.is-speaking { animation: none; } .voicenav-toast { transition: none; } }

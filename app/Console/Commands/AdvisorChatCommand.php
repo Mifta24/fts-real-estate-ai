@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('advisor:chat {agency? : Agency slug} {--locale=id : id|en|ja}')]
+#[Signature('advisor:chat {agency? : Agency slug} {--locale=id : id|en|ja|th|zh}')]
 #[Description('Talk to the AI Property Advisor for an agency from the terminal, for testing the tool-calling loop without the web UI.')]
 class AdvisorChatCommand extends Command
 {

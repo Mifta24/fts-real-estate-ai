@@ -62,6 +62,8 @@ class ContentGuardTest extends TestCase
         $guard = new ContentGuard;
 
         $this->assertSame('ja', $guard->detectLocale('プールはありますか？', 'id'));
+        $this->assertSame('th', $guard->detectLocale('มีสระว่ายน้ำไหมคะ', 'en'));
+        $this->assertSame('zh', $guard->detectLocale('請問社區有游泳池嗎', 'en'));
         $this->assertSame('id', $guard->detectLocale('Kamu bodoh, ada rumah apa?', 'en'));
         $this->assertSame('en', $guard->detectLocale('Does the cluster have a pool for my kids?', 'id'));
         $this->assertSame('ja', $guard->detectLocale('12345', 'ja'));
@@ -74,6 +76,8 @@ class ContentGuardTest extends TestCase
         $this->assertStringContainsString('Maaf', $guard->refusal('id'));
         $this->assertStringContainsString('Sorry', $guard->refusal('en'));
         $this->assertStringContainsString('申し訳', $guard->refusal('ja'));
+        $this->assertStringContainsString('ขออภัย', $guard->refusal('th'));
+        $this->assertStringContainsString('很抱歉', $guard->refusal('zh'));
         $this->assertSame($guard->refusal('en'), $guard->refusal('fr'));
     }
 }

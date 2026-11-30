@@ -33,12 +33,28 @@
                     <input type="text" name="translations[ja][name]" value="{{ old('translations.ja.name', $property->translations['ja']['name'] ?? '') }}" class="{{ $input }}">
                 </div>
                 <div>
+                    <label class="{{ $label }}">{{ __('admin.listing_form.name_th') }}</label>
+                    <input type="text" name="translations[th][name]" value="{{ old('translations.th.name', $property->translations['th']['name'] ?? '') }}" class="{{ $input }}">
+                </div>
+                <div>
+                    <label class="{{ $label }}">{{ __('admin.listing_form.name_zh') }}</label>
+                    <input type="text" name="translations[zh][name]" value="{{ old('translations.zh.name', $property->translations['zh']['name'] ?? '') }}" class="{{ $input }}">
+                </div>
+                <div>
                     <label class="{{ $label }}">{{ __('admin.listing_form.description_en') }}</label>
                     <textarea name="translations[en][description]" rows="3" class="{{ $input }}">{{ old('translations.en.description', $property->translations['en']['description'] ?? '') }}</textarea>
                 </div>
                 <div>
                     <label class="{{ $label }}">{{ __('admin.listing_form.description_ja') }}</label>
                     <textarea name="translations[ja][description]" rows="3" class="{{ $input }}">{{ old('translations.ja.description', $property->translations['ja']['description'] ?? '') }}</textarea>
+                </div>
+                <div>
+                    <label class="{{ $label }}">{{ __('admin.listing_form.description_th') }}</label>
+                    <textarea name="translations[th][description]" rows="3" class="{{ $input }}">{{ old('translations.th.description', $property->translations['th']['description'] ?? '') }}</textarea>
+                </div>
+                <div>
+                    <label class="{{ $label }}">{{ __('admin.listing_form.description_zh') }}</label>
+                    <textarea name="translations[zh][description]" rows="3" class="{{ $input }}">{{ old('translations.zh.description', $property->translations['zh']['description'] ?? '') }}</textarea>
                 </div>
             </div>
         </section>

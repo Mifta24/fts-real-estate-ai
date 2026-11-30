@@ -22,7 +22,7 @@ class AdminLocalizationTest extends TestCase
      */
     public static function locales(): array
     {
-        return ['id' => ['id'], 'en' => ['en'], 'ja' => ['ja']];
+        return ['id' => ['id'], 'en' => ['en'], 'ja' => ['ja'], 'th' => ['th'], 'zh' => ['zh']];
     }
 
     #[DataProvider('locales')]
@@ -79,5 +79,7 @@ class AdminLocalizationTest extends TestCase
 
         $this->assertEqualsCanonicalizing($keys('en'), $keys('id'));
         $this->assertEqualsCanonicalizing($keys('en'), $keys('ja'));
+        $this->assertEqualsCanonicalizing($keys('en'), $keys('th'));
+        $this->assertEqualsCanonicalizing($keys('en'), $keys('zh'));
     }
 }

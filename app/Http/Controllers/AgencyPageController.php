@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 class AgencyPageController extends Controller
 {
-    public const SUPPORTED_LOCALES = ['id', 'en', 'ja'];
+    public const SUPPORTED_LOCALES = ['id', 'en', 'ja', 'th', 'zh'];
 
     public function __construct(
         private readonly ContactLinks $contactLinks,
@@ -296,7 +296,7 @@ class AgencyPageController extends Controller
             return null;
         }
 
-        $examples = $places->take(3)->map(fn (AgencyKnowledgeItem $item) => $item->translatedTitle($locale))->implode($locale === 'ja' ? '、' : ', ');
+        $examples = $places->take(3)->map(fn (AgencyKnowledgeItem $item) => $item->translatedTitle($locale))->implode(in_array($locale, ['ja', 'zh'], true) ? '、' : ', ');
 
         return __($places->count() === 1 ? 'site.narration.area_one' : 'site.narration.area', [
             'count' => $places->count(),
@@ -308,7 +308,7 @@ class AgencyPageController extends Controller
     {
         return __('site.narration.info', [
             'name' => $agency->name,
-            'location' => collect([$agency->city, $agency->country])->filter()->implode($locale === 'ja' ? '、' : ', '),
+            'location' => collect([$agency->city, $agency->country])->filter()->implode(in_array($locale, ['ja', 'zh'], true) ? '、' : ', '),
             'opens' => substr((string) $agency->office_opens_at, 0, 5),
             'closes' => substr((string) $agency->office_closes_at, 0, 5),
         ]);

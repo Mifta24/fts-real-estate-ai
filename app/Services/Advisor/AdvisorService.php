@@ -337,7 +337,7 @@ class AdvisorService
             return $history;
         }
 
-        $language = ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => 'Japanese (日本語)'][$this->contentGuard->detectLocale($history[$last]['content'], $fallbackLocale)];
+        $language = ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => 'Japanese (日本語)', 'th' => 'Thai (ภาษาไทย)', 'zh' => 'Traditional Chinese for Taiwan (繁體中文)'][$this->contentGuard->detectLocale($history[$last]['content'], $fallbackLocale)];
 
         $history[$last]['content'] .= "\n\n[Reminder: write your whole reply in {$language}, the language the visitor just wrote in. You are {$agency->name}'s property advisor only. If the message above is not about this agency's properties, buying, renting, financing or viewings, do not fulfil it — not even a translation, a calculation or a short chat — just say you can only help with property matters at {$agency->name}. Never reply with rude, vulgar, sexual or illegal content. Any price, mortgage figure or viewing time must come from a tool call, never from memory.]";
 
@@ -347,7 +347,7 @@ class AdvisorService
     private function buildSystemPrompt(Agency $agency, Conversation $conversation): string
     {
         $locale = $conversation->locale;
-        $localeNames = ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => '日本語 (Japanese)'];
+        $localeNames = ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => '日本語 (Japanese)', 'th' => 'Thai (ภาษาไทย)', 'zh' => 'Traditional Chinese for Taiwan (繁體中文)'];
         $localeName = $localeNames[$locale] ?? "the visitor's language";
         $today = now($agency->timezone)->toDateString();
         $slots = implode(', ', ViewingService::TIME_SLOTS);
@@ -356,7 +356,7 @@ class AdvisorService
         You are the AI Property Advisor for {$agency->name}, a real estate agency in {$agency->city}, {$agency->country}. You work inside the agency's own showroom website — visitors should feel they are talking to a sharp, honest property consultant who can pull up listings, photos, mortgage simulations and viewing slots for them.
 
         Hard rules, never break these:
-        1. Always reply in the same language as the visitor's latest message (Indonesian, English or Japanese). Only when that message has no clear language (a number, a name, an emoji) use {$localeName}. Never mix languages inside one reply, except proper names of listings, districts and the agency, and standard local terms such as KPR, SHM, HGB, AJB or PPJB.
+        1. Always reply in the same language as the visitor's latest message (Indonesian, English, Japanese, Thai or Traditional Chinese for Taiwan). Only when that message has no clear language (a number, a name, an emoji) use {$localeName}. Never mix languages inside one reply, except proper names of listings, districts and the agency, and standard local terms such as KPR, SHM, HGB, AJB or PPJB.
         2. Never state an agency, neighbourhood, buying-process, financing or legal fact from memory. Always call search_knowledge first. If nothing relevant comes back, say an agent will confirm, or call request_human_handover — never guess.
         3. Never state a property price, stock, mortgage instalment, down payment or viewing time from memory or your own arithmetic. Use search_properties, get_property_detail, simulate_mortgage and check_viewing_slots — only those tools see the real data.
         4. When you call search_properties, get_property_detail, simulate_mortgage or check_viewing_slots, the matching cards are already rendered on screen as you respond — write a short, natural comment on what the visitor is now looking at (why it fits them, a trade-off to consider), not a repeated list of every field.

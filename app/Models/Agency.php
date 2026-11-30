@@ -132,7 +132,7 @@ class Agency extends Model
         };
 
         return match ($locale) {
-            'en' => 'IDR '.($amount >= 1_000_000_000 ? $trim($amount / 1_000_000_000, 2, '.').'B' : $trim($amount / 1_000_000, 1, '.').'M'),
+            'en', 'th', 'zh' => 'IDR '.($amount >= 1_000_000_000 ? $trim($amount / 1_000_000_000, 2, '.').'B' : $trim($amount / 1_000_000, 1, '.').'M'),
             'ja' => $amount >= 100_000_000 ? $trim($amount / 100_000_000, 1, '.').'億ルピア' : $trim($amount / 10_000, 0, '.').'万ルピア',
             default => 'Rp '.($amount >= 1_000_000_000 ? $trim($amount / 1_000_000_000, 2, ',').' M' : $trim($amount / 1_000_000, 1, ',').' jt'),
         };

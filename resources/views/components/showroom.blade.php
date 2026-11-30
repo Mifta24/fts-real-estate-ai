@@ -8,7 +8,7 @@
     $menu = [...$menuItems, ['key' => 'viewing', 'label' => __('site.nav.schedule'), 'href' => $viewingUrl, 'tour' => __('site.narration.tour.viewing')]];
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', $locale) }}">
+<html lang="{{ $locale === 'zh' ? 'zh-TW' : str_replace('_', '-', $locale) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,10 +31,16 @@
             <div class="header-tools">
                 <nav aria-label="{{ __('site.nav.language') }}" class="lang-switch">
                     @foreach ($supportedLocales as $code)
-                        <a href="?lang={{ $code }}" lang="{{ $code }}" aria-label="{{ ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => '日本語'][$code] }}" @if($code === $locale) aria-current="true" @endif>{{ $code }}</a>
+                        <a href="?lang={{ $code }}" lang="{{ $code }}" aria-label="{{ ['id' => 'Bahasa Indonesia', 'en' => 'English', 'ja' => '日本語', 'th' => 'ภาษาไทย', 'zh' => '繁體中文'][$code] }}" @if($code === $locale) aria-current="true" @endif>{{ $code }}</a>
                     @endforeach
                 </nav>
                 <x-sound-toggle :on="__('site.common.sound_on')" :off="__('site.common.sound_off')" />
+                <button type="button" class="nav-mic" data-nav-mic hidden aria-pressed="false"
+                    data-label="{{ __('site.narration.nav_mic') }}" data-label-on="{{ __('site.narration.nav_mic_on') }}"
+                    data-opening="{{ __('site.narration.nav_opening') }}" data-here="{{ __('site.narration.nav_here') }}" data-hint="{{ __('site.narration.nav_hint') }}"
+                    aria-label="{{ __('site.narration.nav_mic') }}" title="{{ __('site.narration.nav_mic') }}">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                </button>
             </div>
         </header>
 
@@ -42,7 +48,7 @@
             <p class="eyebrow">{{ __('site.nav.menu') }}</p>
             <nav class="stage-menu-list">
                 @foreach ($menu as $item)
-                    <a href="{{ $item['href'] }}" data-page-link data-tour-line="{{ $item['tour'] }}" @if($item['key'] === $activeKey) aria-current="page" @endif>
+                    <a href="{{ $item['href'] }}" data-menu-key="{{ $item['key'] }}" data-page-link data-tour-line="{{ $item['tour'] }}" @if($item['key'] === $activeKey) aria-current="page" @endif>
                         <span class="stage-menu-num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <span>{{ $item['label'] }}</span>
                         <x-icon name="arrow" :size="15" class="stage-menu-arrow" />
@@ -57,7 +63,7 @@
 
         <nav class="mobile-nav" aria-label="{{ __('site.nav.menu') }}">
             @foreach ($menu as $item)
-                <a href="{{ $item['href'] }}" data-page-link @if($item['key'] === $activeKey) aria-current="page" @endif>{{ $item['label'] }}</a>
+                <a href="{{ $item['href'] }}" data-menu-key="{{ $item['key'] }}" data-page-link @if($item['key'] === $activeKey) aria-current="page" @endif>{{ $item['label'] }}</a>
             @endforeach
         </nav>
 

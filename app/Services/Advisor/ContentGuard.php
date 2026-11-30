@@ -53,6 +53,8 @@ class ContentGuard
         'id' => 'Maaf, saya tidak bisa membantu dengan hal itu. Saya siap membantu mencari properti, simulasi KPR, jadwal survei, atau menghubungkan Anda dengan agen kami.',
         'en' => 'Sorry, I cannot help with that. I am happy to help you find a property, simulate a mortgage, book a viewing, or reach one of our agents.',
         'ja' => '申し訳ございませんが、そのご依頼にはお応えできません。物件探し、住宅ローンのシミュレーション、内見のご予約、担当者へのご連絡でしたらお手伝いいたします。',
+        'th' => 'ขออภัยค่ะ ดิฉันไม่สามารถช่วยเรื่องนั้นได้ แต่ยินดีช่วยค้นหาอสังหาริมทรัพย์ จำลองสินเชื่อบ้าน นัดหมายเข้าชมทรัพย์ หรือประสานงานกับเอเจนต์ของเราค่ะ',
+        'zh' => '很抱歉，這件事我無法協助。若是找房、房貸試算、預約看房，或需要為您聯繫我們的房仲，我很樂意為您服務。',
     ];
 
     /**
@@ -87,8 +89,16 @@ class ContentGuard
      */
     public function detectLocale(string $text, string $fallback): string
     {
-        if (preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $text) === 1) {
+        if (preg_match('/[\p{Hiragana}\p{Katakana}]/u', $text) === 1) {
             return 'ja';
+        }
+
+        if (preg_match('/\p{Thai}/u', $text) === 1) {
+            return 'th';
+        }
+
+        if (preg_match('/\p{Han}/u', $text) === 1) {
+            return 'zh';
         }
 
         $words = preg_split('/[^\p{L}]+/u', mb_strtolower($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];

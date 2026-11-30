@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\KnowledgeItemController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\ViewingController as AdminViewingController;
 use App\Http\Controllers\AdvisorChatController;
+use App\Http\Controllers\AdvisorSpeechController;
 use App\Http\Controllers\AgencyPageController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\MortgageController;
@@ -63,5 +64,6 @@ Route::prefix('{agencySlug}')->where(['agencySlug' => '[a-z0-9]+(?:-[a-z0-9]+)*'
         Route::post('start', [AdvisorChatController::class, 'start'])->middleware('throttle:advisor-start')->name('start');
         Route::post('message', [AdvisorChatController::class, 'message'])->middleware('throttle:advisor-message')->name('message');
         Route::get('history', [AdvisorChatController::class, 'history'])->middleware('throttle:advisor-history')->name('history');
+        Route::post('speech', [AdvisorSpeechController::class, 'speak'])->middleware('throttle:advisor-speech')->name('speech');
     });
 });

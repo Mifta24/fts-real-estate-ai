@@ -346,6 +346,15 @@ return [
             'viewing' => 'Saya ingin menjadwalkan survei lokasi.',
             'agent' => 'Saya ingin bicara dengan agen properti.',
         ],
+        'mic' => 'Bicara dengan advisor',
+        'mic_listening' => 'Mendengarkan… ketuk untuk berhenti',
+        'mic_denied' => 'Akses mikrofon diblokir. Mohon izinkan di pengaturan browser Anda.',
+        'mic_nospeech' => 'Suara tidak terdengar. Silakan coba lagi.',
+        'voice' => 'Bacakan balasan advisor dengan suara',
+        'voice_on' => 'Balasan suara aktif — ketuk untuk mematikan',
+        'call' => 'Bicara dengan advisor (panggilan suara)',
+        'call_on' => 'Sedang bicara — ketuk untuk menutup',
+        'call_ended' => 'Panggilan selesai.',
     ],
 
     'narration' => [
@@ -376,5 +385,10 @@ return [
             'agents' => 'Menghubungkan Anda dengan agen…',
             'viewing' => 'Menyiapkan jadwal survei…',
         ],
+        'nav_mic' => 'Navigasi suara: ucapkan nama menu, mis. "Listing"',
+        'nav_mic_on' => 'Mendengarkan — ketuk untuk berhenti',
+        'nav_opening' => 'Membuka',
+        'nav_here' => 'Anda sudah di halaman ini.',
+        'nav_hint' => 'Ucapkan menu: Beranda, Listing, Lingkungan, Panduan, Agen, Jadwalkan survei.',
     ],
 ];

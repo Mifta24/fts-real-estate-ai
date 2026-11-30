@@ -1,6 +1,6 @@
 @props(['text', 'key', 'locale'])
 {{-- The AI advisor "speaking" a short intro for the page. $text is built from stored agency data, never generated. --}}
-<div {{ $attributes->merge(['class' => 'brief']) }} data-narrator data-key="{{ $key }}" data-lang="{{ ['id' => 'id-ID', 'en' => 'en-US', 'ja' => 'ja-JP'][$locale] }}" data-stop-label="{{ __('site.narration.stop') }}" data-listen-label="{{ __('site.narration.listen') }}">
+<div {{ $attributes->merge(['class' => 'brief']) }} data-narrator data-key="{{ $key }}" data-lang="{{ ['id' => 'id-ID', 'en' => 'en-US', 'ja' => 'ja-JP', 'th' => 'th-TH', 'zh' => 'zh-TW'][$locale] }}" data-stop-label="{{ __('site.narration.stop') }}" data-listen-label="{{ __('site.narration.listen') }}">
     <span class="brief-avatar" aria-hidden="true">{{ mb_substr(__('site.advisor.name'), 0, 1) }}</span>
     <div class="brief-body">
         <p class="brief-name">

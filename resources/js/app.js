@@ -3,4 +3,7 @@ import './page';
 import './advisor';
 import './viewing';
 import './listings';
+import './voice';
+import './voice-nav';
+import './nav-mic';
 import './narrator';
