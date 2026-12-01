@@ -1,3 +1,4 @@
+import { aiState } from './ai-state';
 import { canSpeakLocale, speak as sayAloud, stop as stopVoice, unlock as unlockVoice } from './voice';
 import { interpret as interpretNav, decisiveAction, earlyDelay, perform as performNav } from './voice-nav';
 
@@ -549,6 +550,7 @@ function initAdvisor() {
         if (!retry) messagesEl.appendChild(bubble('visitor', text));
         window.siteSound?.play('sent');
         setBusy(true);
+        const endThinking = aiState.track('thinking');
 
         try {
             const data = await api(config.messageUrl, { visitor_token: token, message: text, ...uiContext() });
@@ -570,6 +572,7 @@ function initAdvisor() {
             messagesEl.appendChild(errorPanel(text, err));
             endCall({ quiet: true });
         } finally {
+            endThinking();
             setBusy(false);
             scrollToBottom();
         }

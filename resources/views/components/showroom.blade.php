@@ -19,7 +19,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site stage-site has-advisor-photo antialiased" data-showroom data-scene="{{ $scene }}" data-page="{{ $page }}" style="--advisor-photo: url('{{ asset('images/advisor/rumi-avatar.webp') }}?v={{ @filemtime(public_path('images/advisor/rumi-avatar.webp')) }}')">
-    <div class="stage" data-page-kind="{{ $page === 'home' ? 'home' : 'panel' }}">
+    <div class="stage" data-ai-motion="avatar" data-ai-character=".advisor-launcher .advisor-avatar, .advisor-head .advisor-avatar, .brief .brief-avatar" data-ai-watch-speaking=".advisor-voice.is-speaking" data-ai-watch-listening=".advisor-mic.is-listening" data-page-kind="{{ $page === 'home' ? 'home' : 'panel' }}">
         <img src="{{ $backdrop }}" alt="" class="stage-bg" fetchpriority="high">
         <div class="stage-shade"></div>
 

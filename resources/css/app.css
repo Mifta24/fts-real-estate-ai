@@ -248,7 +248,8 @@
 .brief-avatar, .advisor-avatar { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 14px; background: conic-gradient(from 210deg, var(--color-navy), #2b4f72, var(--color-accent), var(--color-navy)); color: white; font: 22px/1 var(--font-display); }
 /* Rumi's portrait, when the page provides it; the letter stays in the markup as the fallback. */
 .has-advisor-photo :is(.brief-avatar, .advisor-avatar) { background: var(--color-navy) var(--advisor-photo) center 22% / cover no-repeat; color: transparent; }
-.brief.is-speaking .brief-avatar { animation: breathe 1.6s ease-in-out infinite; }
+/* Fallback without JS; with it, ai-state.js moves the avatars (data-ai-state on .stage). */
+.stage:not([data-ai-state]) .brief.is-speaking .brief-avatar { animation: breathe 1.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.06); } }
 .brief-body { min-width: 0; flex: 1; }
 .brief-name { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
