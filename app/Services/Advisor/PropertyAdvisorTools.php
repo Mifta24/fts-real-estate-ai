@@ -10,6 +10,7 @@ use App\Models\Property;
 use App\Services\Viewing\MortgageCalculator;
 use App\Services\Viewing\ViewingService;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -160,28 +161,52 @@ class PropertyAdvisorTools
         };
     }
 
-    private function searchKnowledge(array $input): array
+    /**
+     * Active entries that mention the query, the one matching most of its words first (ties keep
+     * the knowledge base order), each with its score.
+     *
+     * @return Collection<int, array{0: AgencyKnowledgeItem, 1: int}>
+     */
+    private function scoredKnowledge(string $query, ?string $category): Collection
     {
-        $query = trim((string) ($input['query'] ?? ''));
-        $category = in_array($input['category'] ?? null, AgencyKnowledgeItem::CATEGORIES, true) ? $input['category'] : null;
         $words = collect(preg_split('/\s+/', Str::lower($query)))->filter(fn ($word) => mb_strlen($word) > 2);
 
-        $items = $this->agency->knowledgeItems()
+        return $this->agency->knowledgeItems()
             ->where('is_active', true)
             ->when($category, fn ($q) => $q->where('category', $category))
             ->orderBy('sort_order')
             ->get()
-            ->filter(function (AgencyKnowledgeItem $item) use ($query, $words) {
+            ->map(function (AgencyKnowledgeItem $item) use ($query, $words) {
                 if ($query === '') {
-                    return true;
+                    return [$item, 1];
                 }
 
                 $haystack = Str::lower($item->title.' '.$item->body.' '.implode(' ', $item->tags ?? []));
+                $score = $words->filter(fn ($word) => Str::contains($haystack, $word))->count();
 
-                return Str::contains($haystack, Str::lower($query))
-                    || $words->contains(fn ($word) => Str::contains($haystack, $word));
+                return [$item, Str::contains($haystack, Str::lower($query)) ? $score + 3 : $score];
             })
-            ->take(5);
+            ->filter(fn (array $pair) => $pair[1] > 0)
+            ->sortByDesc(fn (array $pair) => $pair[1])
+            ->values();
+    }
+
+    private function searchKnowledge(array $input): array
+    {
+        $query = trim((string) ($input['query'] ?? ''));
+        $category = in_array($input['category'] ?? null, AgencyKnowledgeItem::CATEGORIES, true) ? $input['category'] : null;
+        $scored = $this->scoredKnowledge($query, $category);
+
+        // The model often guesses the category (an agent-fee question filed under "general" while the
+        // entry is a FAQ): the search across every category wins when it matches the question better.
+        if ($category !== null) {
+            $everywhere = $this->scoredKnowledge($query, null);
+            if (($everywhere->first()[1] ?? 0) > ($scored->first()[1] ?? 0)) {
+                $scored = $everywhere;
+            }
+        }
+
+        $items = $scored->map(fn (array $pair) => $pair[0])->take(5);
 
         if ($items->isEmpty()) {
             return [
