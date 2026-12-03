@@ -398,6 +398,7 @@ class AdvisorService
             "Current page: {$scene}",
             'Selected listing: '.($property ? "{$property->name} (slug: {$property->slug})" : 'none'),
             'Selected place: '.($conversation->selectedPlace?->title ?? 'none'),
+            'Listings (use these names and slugs; prices and stock still come from the tools): '.$conversation->agency->properties()->where('is_active', true)->orderBy('sort_order')->get()->map(fn ($property) => "{$property->name} ({$property->slug})")->implode(', '),
         ];
 
         $draft = $conversation->viewing_state;
