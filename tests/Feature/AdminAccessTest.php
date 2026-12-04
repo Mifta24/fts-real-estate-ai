@@ -64,6 +64,21 @@ class AdminAccessTest extends TestCase
         $this->actingAs($this->staff)->get(route('admin.viewings.index'))->assertOk()->assertDontSee('SV-FOREIGN')->assertDontSee('Foreign Visitor');
     }
 
+    public function test_a_cancelled_viewing_cannot_be_reopened(): void
+    {
+        $property = $this->agency->properties()->create(['name' => 'My House', 'slug' => 'my-house', 'price' => 1]);
+        $viewing = ViewingAppointment::create([
+            'reference' => 'SV-MINE', 'agency_id' => $this->agency->id, 'property_id' => $property->id, 'visitor_name' => 'My Visitor',
+            'viewing_date' => now()->addDays(3)->toDateString(), 'viewing_time' => '10:00', 'status' => ViewingAppointment::STATUS_CANCELLED,
+        ]);
+
+        $this->actingAs($this->staff)
+            ->patch(route('admin.viewings.status', $viewing), ['status' => ViewingAppointment::STATUS_CONFIRMED])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame(ViewingAppointment::STATUS_CANCELLED, $viewing->fresh()->status);
+    }
+
     public function test_staff_cannot_change_another_agencys_viewing(): void
     {
         $viewing = $this->foreignViewing();

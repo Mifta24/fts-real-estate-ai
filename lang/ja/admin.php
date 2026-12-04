@@ -189,6 +189,7 @@ return [
         'confirm_cancel' => 'この内覧をキャンセルしますか？',
         'empty' => '内覧予約はありません。',
         'updated' => '内覧 :reference を「:status」にしました。',
+        'cannot_reopen' => 'キャンセルされた内見は再開できません。空き枠を確認するため、新しいリクエストを作成してください。',
     ],
 
     'handovers' => [

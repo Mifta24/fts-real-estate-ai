@@ -189,6 +189,7 @@ return [
         'confirm_cancel' => 'Cancel this viewing?',
         'empty' => 'No viewings found.',
         'updated' => 'Viewing :reference marked as :status.',
+        'cannot_reopen' => 'A cancelled viewing cannot be reopened. Create a new request to check the slot again.',
     ],
 
     'handovers' => [
