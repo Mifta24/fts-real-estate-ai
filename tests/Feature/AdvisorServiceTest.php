@@ -37,6 +37,35 @@ class AdvisorServiceTest extends TestCase
         $this->conversation = $this->advisor->startConversation($this->agency, 'en');
     }
 
+    public function test_a_knowledge_search_in_the_wrong_category_still_finds_the_best_entry(): void
+    {
+        $this->agency->knowledgeItems()->create(['category' => 'general', 'title' => 'About us', 'body' => 'Twelve certified agents serve BSD.', 'is_active' => true]);
+        $this->agency->knowledgeItems()->create(['category' => 'faq', 'title' => 'Is there an agent fee for buyers?', 'body' => 'No agent fee for buyers; the developer pays the commission.', 'is_active' => true]);
+        Http::fake(['llm.test/*' => Http::sequence()
+            ->push($this->completion(null, [$this->toolCall('search_knowledge', ['query' => 'agent fee buyers', 'category' => 'general'])]))
+            ->push($this->completion('There is no agent fee for buyers.')),
+        ]);
+
+        $this->advisor->reply($this->agency, $this->conversation, 'Do buyers pay an agent fee?');
+
+        Http::assertSent(function (Request $request) {
+            $tool = collect($request['messages'])->firstWhere('role', 'tool');
+
+            return $tool !== null && str_starts_with($tool['content'], '[{"category":"faq","title":"Is there an agent fee');
+        });
+    }
+
+    public function test_the_advisor_knows_the_real_listing_names_without_a_tool_call(): void
+    {
+        $this->agency->properties()->create(['name' => 'Hidden Villa', 'slug' => 'hidden-villa', 'price' => 1, 'is_active' => false, 'listing_type' => 'sale']);
+        Http::fake(['llm.test/*' => Http::response($this->completion('We have Garden House.'))]);
+
+        $this->advisor->reply($this->agency, $this->conversation, 'What listings do you have?');
+
+        Http::assertSent(fn (Request $request) => str_contains($request['messages'][0]['content'], 'Listings (use these names and slugs; prices and stock still come from the tools): Garden House (garden-house)')
+            && ! str_contains($request['messages'][0]['content'], 'Hidden Villa'));
+    }
+
     /**
      * @return array<string, mixed>
      */
