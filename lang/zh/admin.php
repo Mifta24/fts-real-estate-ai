@@ -189,6 +189,7 @@ return [
         'confirm_cancel' => '確定要取消此預約看房嗎？',
         'empty' => '找不到預約看房。',
         'updated' => '預約看房 :reference 已標記為「:status」。',
+        'cannot_reopen' => '已取消的看房預約無法重新開啟。請建立新的申請以再次確認時段。',
     ],
 
     'handovers' => [

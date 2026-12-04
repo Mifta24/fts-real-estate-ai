@@ -189,6 +189,7 @@ return [
         'confirm_cancel' => 'Batalkan survei ini?',
         'empty' => 'Belum ada jadwal survei.',
         'updated' => 'Survei :reference ditandai :status.',
+        'cannot_reopen' => 'Jadwal kunjungan yang dibatalkan tidak dapat dibuka kembali. Buat permintaan baru untuk memeriksa slot lagi.',
     ],
 
     'handovers' => [

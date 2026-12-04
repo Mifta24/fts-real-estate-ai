@@ -8,6 +8,7 @@ use App\Models\ViewingAppointment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ViewingController extends Controller
@@ -46,6 +47,11 @@ class ViewingController extends Controller
         $data = $request->validate([
             'status' => ['required', Rule::in([ViewingAppointment::STATUS_CONFIRMED, ViewingAppointment::STATUS_COMPLETED, ViewingAppointment::STATUS_CANCELLED])],
         ]);
+
+        // A cancelled viewing no longer holds its slot; reopening it could double-book the agent.
+        if ($viewing->status === ViewingAppointment::STATUS_CANCELLED && $data['status'] !== ViewingAppointment::STATUS_CANCELLED) {
+            throw ValidationException::withMessages(['status' => __('admin.viewings.cannot_reopen')]);
+        }
 
         $viewing->update(['status' => $data['status']]);
 
